@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AURORA — AI Mineral Discovery Platform (Demo)</title>
+<title>AURORA — Enterprise Mining Intelligence Platform</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -235,6 +235,74 @@
   .disclaimer{background:rgba(217,86,159,.06);border:1px solid rgba(217,86,159,.2);border-radius:var(--radius);
     padding:13px 16px;font-size:12.5px;color:var(--magenta);margin-top:28px}
 
+  /* modules grid */
+  .modules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:960px){.modules-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.modules-grid{grid-template-columns:1fr}}
+  .module-card{border:1px solid var(--line);border-radius:16px;padding:28px 24px;background:var(--surface);
+    transition:.2s;position:relative;overflow:hidden}
+  .module-card:hover{border-color:var(--green);box-shadow:0 8px 30px -12px rgba(18,177,132,.18);transform:translateY(-2px)}
+  .module-card .mc-num{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--green-deep);
+    letter-spacing:.08em;margin-bottom:10px}
+  .module-card .mc-icon{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;
+    font-size:20px;margin-bottom:14px}
+  .module-card h3{font-family:var(--disp);font-weight:700;font-size:18px;margin:0 0 8px;letter-spacing:-.01em}
+  .module-card .mc-desc{font-size:13.5px;color:var(--ink-mid);margin:0 0 16px;line-height:1.55}
+  .module-card ul{list-style:none;padding:0;margin:0}
+  .module-card li{font-size:12.5px;color:var(--ink-mid);padding:5px 0;border-top:1px solid var(--line-soft);
+    display:flex;align-items:center;gap:8px}
+  .module-card li::before{content:"";width:5px;height:5px;border-radius:50%;flex:none}
+  .mc-1 .mc-icon{background:rgba(18,177,132,.1);color:var(--green)}
+  .mc-1 li::before{background:var(--green)}
+  .mc-2 .mc-icon{background:rgba(15,166,182,.1);color:var(--teal)}
+  .mc-2 li::before{background:var(--teal)}
+  .mc-3 .mc-icon{background:rgba(123,92,240,.1);color:var(--violet)}
+  .mc-3 li::before{background:var(--violet)}
+  .mc-4 .mc-icon{background:rgba(196,132,43,.1);color:#c4842b}
+  .mc-4 li::before{background:#c4842b}
+  .mc-5 .mc-icon{background:rgba(217,86,159,.1);color:var(--magenta)}
+  .mc-5 li::before{background:var(--magenta)}
+  .mc-6 .mc-icon{background:rgba(90,111,192,.1);color:#5a6fc0}
+  .mc-6 li::before{background:#5a6fc0}
+
+  /* detail sections */
+  .detail-sec{padding:60px 0;border-top:1px solid var(--line-soft)}
+  .detail-sec .sec-kicker{display:flex;align-items:center;gap:10px}
+  .detail-sec .sec-kicker .dk-num{font-family:var(--mono);font-size:11px;background:var(--surface-2);
+    border:1px solid var(--line);padding:3px 10px;border-radius:14px;letter-spacing:.04em}
+  .feature-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:24px}
+  .feat-card{border:1px solid var(--line-soft);border-radius:12px;padding:20px 18px;background:var(--surface)}
+  .feat-card .fc-name{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink);
+    letter-spacing:.02em;margin-bottom:6px}
+  .feat-card .fc-desc{font-size:13px;color:var(--ink-mid);margin:0;line-height:1.55}
+
+  /* connector badges */
+  .connector-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .conn-badge{display:flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--line);
+    border-radius:10px;background:var(--surface);font-size:13px;font-weight:500;transition:.15s}
+  .conn-badge:hover{border-color:var(--green);background:rgba(18,177,132,.04)}
+  .conn-badge .cb-icon{font-size:16px;width:24px;text-align:center}
+
+  /* query cards for AI copilot */
+  .query-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-top:24px}
+  .query-card{border:1px solid var(--line-soft);border-radius:12px;padding:18px;background:var(--surface)}
+  .query-card .qc-intent{font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--violet);
+    letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+  .query-card .qc-q{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px;line-height:1.45}
+  .query-card .qc-a{font-size:12.5px;color:var(--ink-mid);margin:0;line-height:1.55;
+    padding-top:8px;border-top:1px solid var(--line-soft)}
+
+  /* nav links */
+  .nav-links{display:flex;gap:24px;align-items:center}
+  .nav-links a{font-size:13.5px;color:var(--ink-mid);font-weight:500;transition:.15s}
+  .nav-links a:hover{color:var(--ink)}
+  @media(max-width:820px){.nav-links{display:none}}
+
+  /* module 6 label */
+  .m6-label{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;
+    background:var(--surface-2);border:1px solid var(--line);padding:4px 12px;border-radius:14px;
+    color:var(--green-deep);letter-spacing:.04em;margin-bottom:14px}
+
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   :focus-visible{outline:2px solid var(--violet);outline-offset:2px}
 
@@ -245,10 +313,14 @@
 <nav>
   <div class="wrap nav-in">
     <div class="brand">
-      <span class="mark" id="mark"></span>Aurora<em>&nbsp;mineral intelligence</em>
+      <span class="mark" id="mark"></span>Aurora<em>&nbsp;enterprise mining intelligence</em>
     </div>
-    <div class="nav-coord">67°42′N&nbsp;&nbsp;134°55′W&nbsp;·&nbsp;KOBUK NORTH</div>
-    <a class="nav-cta" href="#console">Open console</a>
+    <div class="nav-links">
+      <a href="#platform">Platform</a>
+      <a href="#modules">Modules</a>
+      <a href="#console">Live Demo</a>
+    </div>
+    <a class="nav-cta" href="#platform">Explore platform</a>
   </div>
 </nav>
 
@@ -258,12 +330,12 @@
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
-        <div class="eyebrow">AI-Assisted Mineral Discovery</div>
-        <h1>Find the deposit in the data you <span class="u">already have.</span></h1>
-        <p class="lede">Aurora's Husky engine fuses your magnetics, gravity, EM and geochemistry into one model — then ranks drill targets and shows exactly why. Built for magmatic nickel-copper systems.</p>
+        <div class="eyebrow">Enterprise Mining Intelligence Platform</div>
+        <h1>One platform for the <span class="u">entire mine.</span></h1>
+        <p class="lede">Aurora unifies OT, IT, and geological data into six AI-powered modules — from pit to plant to exploration. Real-time dashboards, natural language queries, and predictive intelligence across every operation.</p>
         <div class="hero-actions">
-          <a class="btn btn-p" href="#console">Explore live demo</a>
-          <a class="btn btn-g" href="#how">How it works</a>
+          <a class="btn btn-p" href="#platform">Explore platform</a>
+          <a class="btn btn-g" href="#console">Live demo</a>
         </div>
       </div>
       <div class="hero-canvas-wrap">
@@ -274,10 +346,213 @@
   </div>
 </header>
 
-<!-- CONSOLE -->
+<!-- PLATFORM ARCHITECTURE -->
+<section id="platform">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">System Architecture</div>
+      <h2 class="sec-title">Six modules. One intelligence layer.</h2>
+      <p class="sec-sub">Aurora integrates Operational Technology, Information Technology, and physical data through purpose-built modules that share a common data fabric — so every insight is connected to the source.</p>
+    </div>
+
+    <div class="modules-grid">
+      <div class="module-card mc-1">
+        <div class="mc-num">MODULE 01</div>
+        <div class="mc-icon">&#9671;</div>
+        <h3>Mining Data Hub</h3>
+        <p class="mc-desc">Central data ingestion, ETL/ELT pipeline, and governance layer. Unifies structured, semi-structured, and time-series data from fragmented mining systems.</p>
+        <ul>
+          <li>EAM, ERP, LIMS connectors</li>
+          <li>SCADA / PLC time-series ingestion</li>
+          <li>Geological DB and block models</li>
+          <li>External APIs (weather, logistics)</li>
+        </ul>
+      </div>
+      <div class="module-card mc-2">
+        <div class="mc-num">MODULE 02</div>
+        <div class="mc-icon">&#9632;</div>
+        <h3>Mine Control Tower</h3>
+        <p class="mc-desc">High-level operational observability and executive dashboard. Aggregates data from the Data Hub into real-time operational views.</p>
+        <ul>
+          <li>Production vs. target tracking</li>
+          <li>Equipment OEE and availability</li>
+          <li>HSE and ESG compliance panel</li>
+          <li>Financial cost-per-unit metrics</li>
+        </ul>
+      </div>
+      <div class="module-card mc-3">
+        <div class="mc-num">MODULE 03</div>
+        <div class="mc-icon">&#9677;</div>
+        <h3>Mining AI Copilot</h3>
+        <p class="mc-desc">LLM-powered multi-agent system using RAG and Text-to-SQL. Query enterprise data using natural language.</p>
+        <ul>
+          <li>Root cause analysis queries</li>
+          <li>Predictive inventory analytics</li>
+          <li>Automated report generation</li>
+          <li>Multivariate process analysis</li>
+        </ul>
+      </div>
+      <div class="module-card mc-4">
+        <div class="mc-num">MODULE 04</div>
+        <div class="mc-icon">&#9650;</div>
+        <h3>Production Intelligence</h3>
+        <p class="mc-desc">Short-term mine planning and production optimization engine targeting pit, underground, and haulage operations.</p>
+        <ul>
+          <li>Plan-to-actual reconciliation</li>
+          <li>Ore flow and grade tracking</li>
+          <li>Cycle time and haulage analytics</li>
+          <li>Short-term yield forecasting</li>
+        </ul>
+      </div>
+      <div class="module-card mc-5">
+        <div class="mc-num">MODULE 05</div>
+        <div class="mc-icon">&#9670;</div>
+        <h3>Processing Intelligence</h3>
+        <p class="mc-desc">Advanced process control and optimization for comminution, flotation, and recovery circuits.</p>
+        <ul>
+          <li>Throughput predictive models</li>
+          <li>Recovery optimization engine</li>
+          <li>Reagent dosage automation</li>
+          <li>Economic set-point optimizer</li>
+        </ul>
+      </div>
+      <div class="module-card mc-6">
+        <div class="mc-num">MODULE 06</div>
+        <div class="mc-icon">&#9673;</div>
+        <h3>Exploration Intelligence</h3>
+        <p class="mc-desc">Greenfield and brownfield data aggregation for geological targeting and exploration pipeline management.</p>
+        <ul>
+          <li>Multi-source survey fusion</li>
+          <li>AI prospectivity mapping</li>
+          <li>Drill hole prioritization</li>
+          <li><a href="#console" style="color:var(--green-deep);font-weight:600">Live demo below &#8595;</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE DETAILS -->
+<section id="modules">
+  <div class="wrap">
+
+    <!-- Module 1: Mining Data Hub -->
+    <div class="detail-sec" id="m-datahub">
+      <div class="sec-kicker"><span class="dk-num">01</span> Mining Data Hub</div>
+      <h2 class="sec-title">Every system, one fabric.</h2>
+      <p class="sec-sub">Nine connector families bring OT, IT, and field data into a governed, queryable data layer — no more spreadsheet archaeology.</p>
+      <div class="connector-grid">
+        <div class="conn-badge"><span class="cb-icon">&#9881;</span>EAM (GTI / COGEP)</div>
+        <div class="conn-badge"><span class="cb-icon">&#128202;</span>ERP / Financials</div>
+        <div class="conn-badge"><span class="cb-icon">&#128300;</span>LIMS / Assay Lab</div>
+        <div class="conn-badge"><span class="cb-icon">&#128190;</span>Production DBs</div>
+        <div class="conn-badge"><span class="cb-icon">&#9889;</span>SCADA / PLCs</div>
+        <div class="conn-badge"><span class="cb-icon">&#127760;</span>Geological Data</div>
+        <div class="conn-badge"><span class="cb-icon">&#128101;</span>Workforce / HSE</div>
+        <div class="conn-badge"><span class="cb-icon">&#9729;</span>Weather / External</div>
+        <div class="conn-badge"><span class="cb-icon">&#128196;</span>Excel / SharePoint</div>
+      </div>
+    </div>
+
+    <!-- Module 2: Mine Control Tower -->
+    <div class="detail-sec" id="m-tower">
+      <div class="sec-kicker"><span class="dk-num">02</span> Mine Control Tower</div>
+      <h2 class="sec-title">One screen, whole operation.</h2>
+      <p class="sec-sub">Real-time KPI widgets that aggregate every data source into the metrics your executives and shift supervisors actually need.</p>
+      <div class="feature-grid">
+        <div class="feat-card"><div class="fc-name">Daily Production Summary</div><p class="fc-desc">Today's total output vs. target across all sites with variance breakdown.</p></div>
+        <div class="feat-card"><div class="fc-name">Asset Performance (OEE)</div><p class="fc-desc">Equipment availability, utilization, and overall equipment effectiveness.</p></div>
+        <div class="feat-card"><div class="fc-name">Plant Throughput</div><p class="fc-desc">Real-time processing rate of the concentrator and mill feed.</p></div>
+        <div class="feat-card"><div class="fc-name">Metallurgical Recovery</div><p class="fc-desc">Recovery rate percentage tracking across flotation and processing circuits.</p></div>
+        <div class="feat-card"><div class="fc-name">Inventory Levels</div><p class="fc-desc">Stockpile tracking — ROM, crushed ore, concentrate — and warehouse levels.</p></div>
+        <div class="feat-card"><div class="fc-name">Supply Chain Status</div><p class="fc-desc">Active procurement cycles, logistics pipelines, and sealift windows.</p></div>
+        <div class="feat-card"><div class="fc-name">Financial Metrics</div><p class="fc-desc">Real-time estimated cash cost per unit with budget variance tracking.</p></div>
+        <div class="feat-card"><div class="fc-name">HSE & ESG Panel</div><p class="fc-desc">Safety incidents, LTIs, and environmental compliance metrics.</p></div>
+        <div class="feat-card"><div class="fc-name">Plan vs. Actual Variance</div><p class="fc-desc">Deviations across all sites, surfaced the moment they cross control thresholds.</p></div>
+        <div class="feat-card"><div class="fc-name">Anomaly Resolution</div><p class="fc-desc">Critical alerts categorized by severity, tied to tickets with designated owners.</p></div>
+      </div>
+    </div>
+
+    <!-- Module 3: Mining AI Copilot -->
+    <div class="detail-sec" id="m-copilot">
+      <div class="sec-kicker"><span class="dk-num">03</span> Mining AI Copilot</div>
+      <h2 class="sec-title">Ask the mine a question.</h2>
+      <p class="sec-sub">An LLM-powered multi-agent system using RAG and Text-to-SQL. Executives and field workers query enterprise data in natural language — the Copilot cross-references the right systems automatically.</p>
+      <div class="query-grid">
+        <div class="query-card">
+          <div class="qc-intent">Root Cause Analysis</div>
+          <div class="qc-q">"Why did we miss our production target yesterday?"</div>
+          <p class="qc-a">Cross-references production DB, SCADA downtime logs, and shift rosters to identify the causal chain.</p>
+        </div>
+        <div class="query-card">
+          <div class="qc-intent">Downtime Impact</div>
+          <div class="qc-q">"Which equipment caused the most downtime this month?"</div>
+          <p class="qc-a">Aggregates maintenance logs from GTI/COGEP and ranks equipment by lost production hours.</p>
+        </div>
+        <div class="query-card">
+          <div class="qc-intent">Supply Chain Risk</div>
+          <div class="qc-q">"Which spare parts are at high risk of stockout in the next 90 days?"</div>
+          <p class="qc-a">Predictive inventory analytics based on consumption patterns and lead time data.</p>
+        </div>
+        <div class="query-card">
+          <div class="qc-intent">Process Analysis</div>
+          <div class="qc-q">"What variables correlate with the drop in nickel recovery rate?"</div>
+          <p class="qc-a">Multivariate correlation analysis across SCADA sensor data and LIMS assay results.</p>
+        </div>
+        <div class="query-card">
+          <div class="qc-intent">Runway Forecast</div>
+          <div class="qc-q">"How many days can current inventory sustain production?"</div>
+          <p class="qc-a">Divides current stockpile by average mill throughput and flags critical thresholds.</p>
+        </div>
+        <div class="query-card">
+          <div class="qc-intent">Automated Reporting</div>
+          <div class="qc-q">"Generate a weekly executive report for the Board."</div>
+          <p class="qc-a">Multi-agent workflow pulls metrics from Control Tower, Production, and Processing modules into a structured report.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Module 4: Production Intelligence -->
+    <div class="detail-sec" id="m-production">
+      <div class="sec-kicker"><span class="dk-num">04</span> Production Intelligence</div>
+      <h2 class="sec-title">From plan to muck pile — closed loop.</h2>
+      <p class="sec-sub">Short-term mine planning and production optimization for pit, underground, and haulage operations.</p>
+      <div class="feature-grid">
+        <div class="feat-card"><div class="fc-name">Plan-to-Actual Reconciliation</div><p class="fc-desc">Spatial comparison of actual mine progression against short-term schedules.</p></div>
+        <div class="feat-card"><div class="fc-name">Ore Flow Tracking</div><p class="fc-desc">End-to-end tracking from muck pile to stockpile to crusher with full reconciliation.</p></div>
+        <div class="feat-card"><div class="fc-name">Grade Deviation Mapping</div><p class="fc-desc">Detects variance between predicted block model grades and actual LIMS assay results.</p></div>
+        <div class="feat-card"><div class="fc-name">Dilution Rate Optimization</div><p class="fc-desc">Analyzes blast and excavation data to minimize waste rock dilution.</p></div>
+        <div class="feat-card"><div class="fc-name">Cycle Time Analytics</div><p class="fc-desc">Truck/shovel queueing, spotting, hauling, and dumping cycle analysis to clear bottlenecks.</p></div>
+        <div class="feat-card"><div class="fc-name">Shift Benchmarking</div><p class="fc-desc">Ranks crew efficiency, operator habits, and equipment utilization per shift.</p></div>
+        <div class="feat-card"><div class="fc-name">Yield Forecasting</div><p class="fc-desc">Predictive modeling for production over the next 24-hour to 7-day window.</p></div>
+      </div>
+    </div>
+
+    <!-- Module 5: Processing Intelligence -->
+    <div class="detail-sec" id="m-processing">
+      <div class="sec-kicker"><span class="dk-num">05</span> Processing Intelligence</div>
+      <h2 class="sec-title">Optimize every turn of the mill.</h2>
+      <p class="sec-sub">Advanced process control and AI models for comminution, flotation, and recovery circuits — maximizing net margin, not just throughput.</p>
+      <div class="feature-grid">
+        <div class="feat-card"><div class="fc-name">Throughput Prediction</div><p class="fc-desc">ML model forecasting mill feed rates based on ore characteristics and current conditions.</p></div>
+        <div class="feat-card"><div class="fc-name">Recovery Optimization</div><p class="fc-desc">Real-time prediction of metallurgical recovery rates with recommended adjustments.</p></div>
+        <div class="feat-card"><div class="fc-name">Energy Efficiency</div><p class="fc-desc">Tracks specific power consumption (kWh/t) to optimize grinding circuit energy usage.</p></div>
+        <div class="feat-card"><div class="fc-name">Reagent Dosage Automation</div><p class="fc-desc">Predicts and adjusts optimal chemical feeding rates in flotation cells.</p></div>
+        <div class="feat-card"><div class="fc-name">Ore Characterization AI</div><p class="fc-desc">Sensor-based identification of incoming ore types and hardness for pre-emptive adjustment.</p></div>
+        <div class="feat-card"><div class="fc-name">Process Anomaly Detection</div><p class="fc-desc">Early warning for mill overloads, flotation sanding, or sump overflows.</p></div>
+        <div class="feat-card"><div class="fc-name">Dynamic Operational Windows</div><p class="fc-desc">Recommends optimal set-points — pulp density, air flow, pH — for current ore conditions.</p></div>
+        <div class="feat-card"><div class="fc-name">Economic Set-Point Optimizer</div><p class="fc-desc">Calculates the optimal balance between max throughput and max recovery to maximize net margin.</p></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONSOLE — MODULE 6: EXPLORATION INTELLIGENCE -->
 <section id="console">
   <div class="wrap">
     <div class="sec-head">
+      <div class="m6-label">MODULE 06 &middot; EXPLORATION INTELLIGENCE</div>
       <div class="sec-kicker">Prospectivity Engine — Husky</div>
       <h2 class="sec-title">Toggle a data layer. Watch the targets move.</h2>
       <p class="sec-sub">This is the model, not a screenshot. Turn survey layers on and off and the prospectivity map re-scores in real time — because the AI is genuinely combining them, not overlaying a picture.</p>
@@ -390,15 +665,15 @@
 
 <div class="cta-band">
   <div class="wrap">
-    <h2>See what the drill would miss.</h2>
-    <a class="btn btn-p" href="#console" style="font-size:14px;padding:14px 30px">Re-run the model</a>
+    <h2>From pit to plant to prospect — one intelligence layer.</h2>
+    <a class="btn btn-p" href="#platform" style="font-size:14px;padding:14px 30px">Explore all six modules</a>
   </div>
 </div>
 
 <footer>
   <div class="wrap foot-in">
-    <div class="brand" style="font-size:15px"><span class="mark" id="mark2"></span>Aurora<em>&nbsp;mineral intelligence</em></div>
-    <div class="foot-note">Placeholder brand · simulated data · demo build · 67°42′N 134°55′W</div>
+    <div class="brand" style="font-size:15px"><span class="mark" id="mark2"></span>Aurora<em>&nbsp;enterprise mining intelligence</em></div>
+    <div class="foot-note">Enterprise Mining Intelligence Platform · simulated data · demo build</div>
   </div>
 </footer>
 
