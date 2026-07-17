@@ -303,6 +303,126 @@
     background:var(--surface-2);border:1px solid var(--line);padding:4px 12px;border-radius:14px;
     color:var(--green-deep);letter-spacing:.04em;margin-bottom:14px}
 
+  /* === TOPOLOGY DIAGRAM === */
+  .topo-wrap{position:relative;margin-top:40px;border:1px solid var(--line);border-radius:16px;
+    background:var(--surface);overflow:hidden;box-shadow:0 16px 40px -28px rgba(20,40,46,.18)}
+  .topo-bar{display:flex;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line-soft);
+    background:var(--surface)}
+  .topo-bar span{font-family:var(--mono);font-size:11.5px;color:var(--ink-dim);letter-spacing:.02em}
+  .topo-bar .topo-live{margin-left:auto;font-size:12px;color:var(--green-deep);font-weight:500;display:flex;align-items:center;gap:7px}
+  .topo-bar .topo-live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);
+    box-shadow:0 0 0 3px rgba(18,177,132,.16);animation:pulse-dot 2s ease-in-out infinite}
+  @keyframes pulse-dot{0%,100%{box-shadow:0 0 0 3px rgba(18,177,132,.16)}50%{box-shadow:0 0 0 6px rgba(18,177,132,.08)}}
+  #topoSvg{display:block;width:100%;height:auto}
+
+  /* === INTERACTIVE MODULE DEMOS === */
+  .demo-wrap{border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden;
+    box-shadow:0 12px 36px -20px rgba(20,40,46,.16);margin-top:24px}
+  .demo-bar{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line-soft);
+    background:var(--surface-2)}
+  .demo-bar .db-dot{width:8px;height:8px;border-radius:50%}
+  .demo-bar .db-title{font-family:var(--mono);font-size:11.5px;color:var(--ink-mid);letter-spacing:.02em;flex:1}
+  .demo-bar .db-status{font-size:11px;color:var(--green-deep);font-weight:500}
+  .demo-body{padding:20px}
+
+  /* Data Hub connectors */
+  .hub-connectors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:760px){.hub-connectors{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.hub-connectors{grid-template-columns:1fr}}
+  .hub-conn{border:1px solid var(--line-soft);border-radius:10px;padding:14px;background:var(--surface);
+    transition:.2s;cursor:default;position:relative;overflow:hidden}
+  .hub-conn::after{content:"";position:absolute;top:0;left:0;width:3px;height:100%;border-radius:3px 0 0 3px}
+  .hub-conn.hc-active{border-color:rgba(18,177,132,.3)}
+  .hub-conn.hc-active::after{background:var(--green)}
+  .hub-conn.hc-idle::after{background:var(--line)}
+  .hub-conn .hc-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .hub-conn .hc-icon{font-size:16px;width:22px;text-align:center}
+  .hub-conn .hc-name{font-size:12px;font-weight:600;color:var(--ink)}
+  .hub-conn .hc-status{margin-left:auto;width:6px;height:6px;border-radius:50%;flex:none}
+  .hub-conn .hc-status.on{background:var(--green);box-shadow:0 0 4px rgba(18,177,132,.4)}
+  .hub-conn .hc-status.off{background:var(--line)}
+  .hub-conn .hc-metrics{display:flex;gap:14px;margin-top:4px}
+  .hub-conn .hc-metric{font-family:var(--mono);font-size:10px;color:var(--ink-dim)}
+  .hub-conn .hc-metric b{color:var(--ink);font-weight:600}
+  @keyframes data-pulse{0%{opacity:.3;transform:translateX(-4px)}50%{opacity:1;transform:translateX(0)}100%{opacity:.3;transform:translateX(4px)}}
+  .hub-conn .hc-stream{font-family:var(--mono);font-size:9px;color:var(--green-deep);margin-top:6px;
+    animation:data-pulse 1.5s ease-in-out infinite}
+
+  /* Control Tower KPI widgets */
+  .kpi-dash{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  @media(max-width:960px){.kpi-dash{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:560px){.kpi-dash{grid-template-columns:repeat(2,1fr)}}
+  .kpi-widget{border:1px solid var(--line-soft);border-radius:10px;padding:14px;background:var(--surface);
+    text-align:center;transition:.2s;cursor:default}
+  .kpi-widget:hover{border-color:var(--teal);box-shadow:0 4px 14px -8px rgba(15,166,182,.2)}
+  .kpi-widget .kw-label{font-size:10px;font-weight:600;letter-spacing:.06em;color:var(--ink-dim);
+    text-transform:uppercase;margin-bottom:8px}
+  .kpi-widget .kw-value{font-family:var(--disp);font-weight:800;font-size:26px;letter-spacing:-.02em;line-height:1}
+  .kpi-widget .kw-unit{font-family:var(--mono);font-size:10px;color:var(--ink-dim);margin-top:4px}
+  .kpi-widget .kw-delta{font-family:var(--mono);font-size:10.5px;font-weight:600;margin-top:6px}
+  .kpi-widget .kw-delta.up{color:var(--green-deep)}
+  .kpi-widget .kw-delta.down{color:var(--bad)}
+  .kpi-widget .kw-spark{display:block;margin:6px auto 0;height:20px}
+  .kpi-widget .kw-bar-wrap{height:6px;background:var(--surface-2);border-radius:4px;margin-top:8px;overflow:hidden}
+  .kpi-widget .kw-bar{height:100%;border-radius:4px;transition:width 1s ease-out}
+
+  /* AI Copilot chat */
+  .copilot-chat{max-width:680px;margin:0 auto}
+  .copilot-input{display:flex;align-items:center;gap:10px;padding:12px 16px;border:1px solid var(--line);
+    border-radius:12px;background:var(--surface-2);margin-bottom:16px;cursor:text}
+  .copilot-input .ci-icon{color:var(--violet);font-size:16px}
+  .copilot-input .ci-text{font-size:13.5px;color:var(--ink-dim);flex:1}
+  .copilot-input .ci-cursor{width:1.5px;height:16px;background:var(--violet);animation:blink 1s step-end infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+  .copilot-queries{display:flex;flex-direction:column;gap:10px}
+  .cq-item{border:1px solid var(--line-soft);border-radius:10px;padding:14px 16px;background:var(--surface);
+    cursor:pointer;transition:.2s}
+  .cq-item:hover{border-color:var(--violet);box-shadow:0 4px 14px -8px rgba(123,92,240,.2)}
+  .cq-item.cq-active{border-color:var(--violet);background:rgba(123,92,240,.03)}
+  .cq-item .cq-intent{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--violet);
+    letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+  .cq-item .cq-question{font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:0}
+  .cq-response{max-height:0;overflow:hidden;transition:max-height .4s ease-out,padding .3s}
+  .cq-item.cq-active .cq-response{max-height:200px;padding-top:10px}
+  .cq-response-inner{font-size:12.5px;color:var(--ink-mid);line-height:1.6;padding:10px 12px;
+    background:var(--surface-2);border-radius:8px;border-left:3px solid var(--violet)}
+  .cq-response-inner .cq-sources{margin-top:6px;font-family:var(--mono);font-size:10px;color:var(--ink-dim)}
+  .cq-response-inner .cq-sources span{display:inline-block;background:rgba(123,92,240,.08);padding:2px 8px;
+    border-radius:10px;margin:2px 3px 2px 0}
+
+  /* Production Intelligence dashboard */
+  .prod-dash{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+  @media(max-width:760px){.prod-dash{grid-template-columns:1fr}}
+  .prod-chart{border:1px solid var(--line-soft);border-radius:10px;padding:16px;background:var(--surface)}
+  .prod-chart .pc-title{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--ink-dim);
+    text-transform:uppercase;margin-bottom:12px}
+  .prod-chart svg{display:block;width:100%;height:auto}
+  .prod-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .prod-metric{border:1px solid var(--line-soft);border-radius:10px;padding:14px;background:var(--surface)}
+  .prod-metric .pm-label{font-size:10px;font-weight:600;letter-spacing:.06em;color:var(--ink-dim);
+    text-transform:uppercase;margin-bottom:6px}
+  .prod-metric .pm-value{font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:-.01em}
+  .prod-metric .pm-sub{font-family:var(--mono);font-size:10px;color:var(--ink-dim);margin-top:3px}
+
+  /* Processing Intelligence gauges */
+  .proc-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:820px){.proc-flow{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.proc-flow{grid-template-columns:1fr}}
+  .proc-stage{border:1px solid var(--line-soft);border-radius:10px;padding:16px;background:var(--surface);
+    text-align:center;position:relative}
+  .proc-stage .ps-label{font-size:10px;font-weight:600;letter-spacing:.06em;color:var(--ink-dim);
+    text-transform:uppercase;margin-bottom:10px}
+  .proc-stage svg.gauge{display:block;margin:0 auto 8px;width:80px;height:50px}
+  .proc-stage .ps-value{font-family:var(--disp);font-weight:800;font-size:20px;letter-spacing:-.01em}
+  .proc-stage .ps-unit{font-family:var(--mono);font-size:10px;color:var(--ink-dim);margin-top:2px}
+  .proc-stage .ps-status{font-size:10px;font-weight:600;margin-top:6px;padding:2px 8px;border-radius:10px;
+    display:inline-block}
+  .proc-stage .ps-status.optimal{background:rgba(18,177,132,.1);color:var(--green-deep)}
+  .proc-stage .ps-status.warning{background:rgba(239,106,90,.1);color:var(--bad)}
+  .proc-arrow{display:none;position:absolute;right:-8px;top:50%;transform:translateY(-50%);
+    color:var(--ink-dim);font-size:14px}
+  @media(min-width:821px){.proc-arrow{display:block}}
+
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   :focus-visible{outline:2px solid var(--violet);outline-offset:2px}
 
@@ -429,119 +549,118 @@
         </ul>
       </div>
     </div>
+
+    <!-- DATA-FLOW TOPOLOGY DIAGRAM -->
+    <div class="topo-wrap">
+      <div class="topo-bar">
+        <span>SYSTEM TOPOLOGY &middot; DATA FLOW ARCHITECTURE</span>
+        <span class="topo-live">Live data flow</span>
+      </div>
+      <svg id="topoSvg" viewBox="0 0 1100 520" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+
   </div>
 </section>
 
-<!-- MODULE DETAILS -->
+<!-- MODULE DETAILS — INTERACTIVE DEMOS -->
 <section id="modules">
   <div class="wrap">
 
-    <!-- Module 1: Mining Data Hub -->
+    <!-- Module 1: Mining Data Hub — Live Connector Dashboard -->
     <div class="detail-sec" id="m-datahub">
       <div class="sec-kicker"><span class="dk-num">01</span> Mining Data Hub</div>
       <h2 class="sec-title">Every system, one fabric.</h2>
       <p class="sec-sub">Nine connector families bring OT, IT, and field data into a governed, queryable data layer — no more spreadsheet archaeology.</p>
-      <div class="connector-grid">
-        <div class="conn-badge"><span class="cb-icon">&#9881;</span>EAM (GTI / COGEP)</div>
-        <div class="conn-badge"><span class="cb-icon">&#128202;</span>ERP / Financials</div>
-        <div class="conn-badge"><span class="cb-icon">&#128300;</span>LIMS / Assay Lab</div>
-        <div class="conn-badge"><span class="cb-icon">&#128190;</span>Production DBs</div>
-        <div class="conn-badge"><span class="cb-icon">&#9889;</span>SCADA / PLCs</div>
-        <div class="conn-badge"><span class="cb-icon">&#127760;</span>Geological Data</div>
-        <div class="conn-badge"><span class="cb-icon">&#128101;</span>Workforce / HSE</div>
-        <div class="conn-badge"><span class="cb-icon">&#9729;</span>Weather / External</div>
-        <div class="conn-badge"><span class="cb-icon">&#128196;</span>Excel / SharePoint</div>
+      <div class="demo-wrap">
+        <div class="demo-bar">
+          <span class="db-dot" style="background:var(--green)"></span>
+          <span class="db-title">DATA HUB &middot; CONNECTOR STATUS</span>
+          <span class="db-status">9 sources online</span>
+        </div>
+        <div class="demo-body">
+          <div class="hub-connectors" id="hubConnectors"></div>
+        </div>
       </div>
     </div>
 
-    <!-- Module 2: Mine Control Tower -->
+    <!-- Module 2: Mine Control Tower — KPI Dashboard -->
     <div class="detail-sec" id="m-tower">
       <div class="sec-kicker"><span class="dk-num">02</span> Mine Control Tower</div>
       <h2 class="sec-title">One screen, whole operation.</h2>
       <p class="sec-sub">Real-time KPI widgets that aggregate every data source into the metrics your executives and shift supervisors actually need.</p>
-      <div class="feature-grid">
-        <div class="feat-card"><div class="fc-name">Daily Production Summary</div><p class="fc-desc">Today's total output vs. target across all sites with variance breakdown.</p></div>
-        <div class="feat-card"><div class="fc-name">Asset Performance (OEE)</div><p class="fc-desc">Equipment availability, utilization, and overall equipment effectiveness.</p></div>
-        <div class="feat-card"><div class="fc-name">Plant Throughput</div><p class="fc-desc">Real-time processing rate of the concentrator and mill feed.</p></div>
-        <div class="feat-card"><div class="fc-name">Metallurgical Recovery</div><p class="fc-desc">Recovery rate percentage tracking across flotation and processing circuits.</p></div>
-        <div class="feat-card"><div class="fc-name">Inventory Levels</div><p class="fc-desc">Stockpile tracking — ROM, crushed ore, concentrate — and warehouse levels.</p></div>
-        <div class="feat-card"><div class="fc-name">Supply Chain Status</div><p class="fc-desc">Active procurement cycles, logistics pipelines, and sealift windows.</p></div>
-        <div class="feat-card"><div class="fc-name">Financial Metrics</div><p class="fc-desc">Real-time estimated cash cost per unit with budget variance tracking.</p></div>
-        <div class="feat-card"><div class="fc-name">HSE & ESG Panel</div><p class="fc-desc">Safety incidents, LTIs, and environmental compliance metrics.</p></div>
-        <div class="feat-card"><div class="fc-name">Plan vs. Actual Variance</div><p class="fc-desc">Deviations across all sites, surfaced the moment they cross control thresholds.</p></div>
-        <div class="feat-card"><div class="fc-name">Anomaly Resolution</div><p class="fc-desc">Critical alerts categorized by severity, tied to tickets with designated owners.</p></div>
+      <div class="demo-wrap">
+        <div class="demo-bar">
+          <span class="db-dot" style="background:var(--teal)"></span>
+          <span class="db-title">CONTROL TOWER &middot; SHIFT DASHBOARD</span>
+          <span class="db-status">Live</span>
+        </div>
+        <div class="demo-body">
+          <div class="kpi-dash" id="kpiDash"></div>
+        </div>
       </div>
     </div>
 
-    <!-- Module 3: Mining AI Copilot -->
+    <!-- Module 3: Mining AI Copilot — Interactive Chat -->
     <div class="detail-sec" id="m-copilot">
       <div class="sec-kicker"><span class="dk-num">03</span> Mining AI Copilot</div>
       <h2 class="sec-title">Ask the mine a question.</h2>
-      <p class="sec-sub">An LLM-powered multi-agent system using RAG and Text-to-SQL. Executives and field workers query enterprise data in natural language — the Copilot cross-references the right systems automatically.</p>
-      <div class="query-grid">
-        <div class="query-card">
-          <div class="qc-intent">Root Cause Analysis</div>
-          <div class="qc-q">"Why did we miss our production target yesterday?"</div>
-          <p class="qc-a">Cross-references production DB, SCADA downtime logs, and shift rosters to identify the causal chain.</p>
+      <p class="sec-sub">An LLM-powered multi-agent system using RAG and Text-to-SQL. Click any query below to see the Copilot cross-reference the right systems automatically.</p>
+      <div class="demo-wrap">
+        <div class="demo-bar">
+          <span class="db-dot" style="background:var(--violet)"></span>
+          <span class="db-title">AI COPILOT &middot; NATURAL LANGUAGE QUERY</span>
+          <span class="db-status">Ready</span>
         </div>
-        <div class="query-card">
-          <div class="qc-intent">Downtime Impact</div>
-          <div class="qc-q">"Which equipment caused the most downtime this month?"</div>
-          <p class="qc-a">Aggregates maintenance logs from GTI/COGEP and ranks equipment by lost production hours.</p>
-        </div>
-        <div class="query-card">
-          <div class="qc-intent">Supply Chain Risk</div>
-          <div class="qc-q">"Which spare parts are at high risk of stockout in the next 90 days?"</div>
-          <p class="qc-a">Predictive inventory analytics based on consumption patterns and lead time data.</p>
-        </div>
-        <div class="query-card">
-          <div class="qc-intent">Process Analysis</div>
-          <div class="qc-q">"What variables correlate with the drop in nickel recovery rate?"</div>
-          <p class="qc-a">Multivariate correlation analysis across SCADA sensor data and LIMS assay results.</p>
-        </div>
-        <div class="query-card">
-          <div class="qc-intent">Runway Forecast</div>
-          <div class="qc-q">"How many days can current inventory sustain production?"</div>
-          <p class="qc-a">Divides current stockpile by average mill throughput and flags critical thresholds.</p>
-        </div>
-        <div class="query-card">
-          <div class="qc-intent">Automated Reporting</div>
-          <div class="qc-q">"Generate a weekly executive report for the Board."</div>
-          <p class="qc-a">Multi-agent workflow pulls metrics from Control Tower, Production, and Processing modules into a structured report.</p>
+        <div class="demo-body">
+          <div class="copilot-chat">
+            <div class="copilot-input">
+              <span class="ci-icon">&#9671;</span>
+              <span class="ci-text">Ask Aurora anything about your operation...</span>
+              <span class="ci-cursor"></span>
+            </div>
+            <div class="copilot-queries" id="copilotQueries"></div>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Module 4: Production Intelligence -->
+    <!-- Module 4: Production Intelligence — Visual Dashboard -->
     <div class="detail-sec" id="m-production">
       <div class="sec-kicker"><span class="dk-num">04</span> Production Intelligence</div>
       <h2 class="sec-title">From plan to muck pile — closed loop.</h2>
       <p class="sec-sub">Short-term mine planning and production optimization for pit, underground, and haulage operations.</p>
-      <div class="feature-grid">
-        <div class="feat-card"><div class="fc-name">Plan-to-Actual Reconciliation</div><p class="fc-desc">Spatial comparison of actual mine progression against short-term schedules.</p></div>
-        <div class="feat-card"><div class="fc-name">Ore Flow Tracking</div><p class="fc-desc">End-to-end tracking from muck pile to stockpile to crusher with full reconciliation.</p></div>
-        <div class="feat-card"><div class="fc-name">Grade Deviation Mapping</div><p class="fc-desc">Detects variance between predicted block model grades and actual LIMS assay results.</p></div>
-        <div class="feat-card"><div class="fc-name">Dilution Rate Optimization</div><p class="fc-desc">Analyzes blast and excavation data to minimize waste rock dilution.</p></div>
-        <div class="feat-card"><div class="fc-name">Cycle Time Analytics</div><p class="fc-desc">Truck/shovel queueing, spotting, hauling, and dumping cycle analysis to clear bottlenecks.</p></div>
-        <div class="feat-card"><div class="fc-name">Shift Benchmarking</div><p class="fc-desc">Ranks crew efficiency, operator habits, and equipment utilization per shift.</p></div>
-        <div class="feat-card"><div class="fc-name">Yield Forecasting</div><p class="fc-desc">Predictive modeling for production over the next 24-hour to 7-day window.</p></div>
+      <div class="demo-wrap">
+        <div class="demo-bar">
+          <span class="db-dot" style="background:#c4842b"></span>
+          <span class="db-title">PRODUCTION INTEL &middot; 7-DAY VIEW</span>
+          <span class="db-status">Updated 2m ago</span>
+        </div>
+        <div class="demo-body">
+          <div class="prod-dash">
+            <div class="prod-chart">
+              <div class="pc-title">Plan vs. Actual — Daily Tonnage (7 days)</div>
+              <svg id="prodChart" viewBox="0 0 480 180"></svg>
+            </div>
+            <div class="prod-metrics" id="prodMetrics"></div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Module 5: Processing Intelligence -->
+    <!-- Module 5: Processing Intelligence — Process Flow Gauges -->
     <div class="detail-sec" id="m-processing">
       <div class="sec-kicker"><span class="dk-num">05</span> Processing Intelligence</div>
       <h2 class="sec-title">Optimize every turn of the mill.</h2>
       <p class="sec-sub">Advanced process control and AI models for comminution, flotation, and recovery circuits — maximizing net margin, not just throughput.</p>
-      <div class="feature-grid">
-        <div class="feat-card"><div class="fc-name">Throughput Prediction</div><p class="fc-desc">ML model forecasting mill feed rates based on ore characteristics and current conditions.</p></div>
-        <div class="feat-card"><div class="fc-name">Recovery Optimization</div><p class="fc-desc">Real-time prediction of metallurgical recovery rates with recommended adjustments.</p></div>
-        <div class="feat-card"><div class="fc-name">Energy Efficiency</div><p class="fc-desc">Tracks specific power consumption (kWh/t) to optimize grinding circuit energy usage.</p></div>
-        <div class="feat-card"><div class="fc-name">Reagent Dosage Automation</div><p class="fc-desc">Predicts and adjusts optimal chemical feeding rates in flotation cells.</p></div>
-        <div class="feat-card"><div class="fc-name">Ore Characterization AI</div><p class="fc-desc">Sensor-based identification of incoming ore types and hardness for pre-emptive adjustment.</p></div>
-        <div class="feat-card"><div class="fc-name">Process Anomaly Detection</div><p class="fc-desc">Early warning for mill overloads, flotation sanding, or sump overflows.</p></div>
-        <div class="feat-card"><div class="fc-name">Dynamic Operational Windows</div><p class="fc-desc">Recommends optimal set-points — pulp density, air flow, pH — for current ore conditions.</p></div>
-        <div class="feat-card"><div class="fc-name">Economic Set-Point Optimizer</div><p class="fc-desc">Calculates the optimal balance between max throughput and max recovery to maximize net margin.</p></div>
+      <div class="demo-wrap">
+        <div class="demo-bar">
+          <span class="db-dot" style="background:var(--magenta)"></span>
+          <span class="db-title">PROCESS CONTROL &middot; CIRCUIT STATUS</span>
+          <span class="db-status">All circuits nominal</span>
+        </div>
+        <div class="demo-body">
+          <div class="proc-flow" id="procFlow"></div>
+        </div>
       </div>
     </div>
 
@@ -1122,6 +1241,300 @@ if(reduce){revealT=1;drawMap();drawHero(3000);}
 requestAnimationFrame(loop);
 
 window.addEventListener("resize",()=>{DPR=Math.min(2,window.devicePixelRatio||1);resizeMap();resizeHero();});
+
+/* ============ TOPOLOGY DIAGRAM ============ */
+(function(){
+  const svg=document.getElementById("topoSvg");
+  if(!svg)return;
+  // Module positions (cx, cy) in viewBox 1100x520
+  const mods=[
+    {id:1,label:"Mining\nData Hub",     short:"DATA HUB",  color:"#12b184",x:550,y:90},
+    {id:2,label:"Mine\nControl Tower",  short:"TOWER",      color:"#0fa6b6",x:220,y:260},
+    {id:3,label:"Mining\nAI Copilot",   short:"COPILOT",    color:"#7b5cf0",x:550,y:260},
+    {id:4,label:"Production\nIntelligence",short:"PROD",    color:"#c4842b",x:880,y:260},
+    {id:5,label:"Processing\nIntelligence",short:"PROCESS", color:"#d9569f",x:370,y:430},
+    {id:6,label:"Exploration\nIntelligence",short:"EXPLORE",color:"#5a6fc0",x:730,y:430},
+  ];
+  // Edges: from -> to
+  const edges=[
+    {from:1,to:2,label:"KPIs"},{from:1,to:3,label:"RAG context"},{from:1,to:4,label:"Prod data"},
+    {from:1,to:5,label:"SCADA"},{from:1,to:6,label:"Geo data"},
+    {from:2,to:3,label:"Alerts"},{from:4,to:2,label:"Tonnage"},{from:5,to:2,label:"Recovery"},
+    {from:4,to:5,label:"Ore feed"},{from:6,to:4,label:"Grade model"},
+  ];
+  const byId=id=>mods.find(m=>m.id===id);
+  let el="";
+  // defs for animated flow
+  el+=`<defs>
+    <marker id="arrow" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto"><path d="M0,0 L6,2 L0,4" fill="#8598a0"/></marker>
+    <filter id="glow"><feGaussianBlur stdDeviation="3" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>`;
+  // edges
+  edges.forEach((e,i)=>{
+    const a=byId(e.from),b=byId(e.to);
+    const mx=(a.x+b.x)/2, my=(a.y+b.y)/2;
+    // offset control point for curves
+    const dx=b.x-a.x, dy=b.y-a.y;
+    const nx=-dy*0.12, ny=dx*0.12;
+    const cx1=mx+nx, cy1=my+ny;
+    el+=`<path d="M${a.x},${a.y} Q${cx1},${cy1} ${b.x},${b.y}" fill="none" stroke="#dde8e9" stroke-width="1.5" marker-end="url(#arrow)"/>`;
+    // animated dot
+    el+=`<circle r="3" fill="${a.color}" opacity="0.8" filter="url(#glow)">
+      <animateMotion dur="${2.5+i*0.3}s" repeatCount="indefinite" path="M${a.x},${a.y} Q${cx1},${cy1} ${b.x},${b.y}"/>
+    </circle>`;
+    // edge label
+    const lx=cx1*0.5+mx*0.5, ly=cy1*0.5+my*0.5;
+    el+=`<text x="${mx}" y="${my-6}" fill="#8598a0" font-family="IBM Plex Mono" font-size="8.5" text-anchor="middle" letter-spacing=".03em">${e.label}</text>`;
+  });
+  // nodes
+  mods.forEach(m=>{
+    el+=`<g class="topo-node" data-mod="${m.id}" style="cursor:pointer">`;
+    el+=`<rect x="${m.x-62}" y="${m.y-32}" width="124" height="64" rx="12" fill="#fff" stroke="${m.color}" stroke-width="1.5"/>`;
+    el+=`<rect x="${m.x-62}" y="${m.y-32}" width="124" height="64" rx="12" fill="${m.color}" opacity="0.04"/>`;
+    el+=`<text x="${m.x-52}" y="${m.y-14}" fill="${m.color}" font-family="IBM Plex Mono" font-size="9" font-weight="600" letter-spacing=".06em">${String(m.id).padStart(2,"0")}</text>`;
+    const lines=m.label.split("\n");
+    lines.forEach((ln,i)=>{
+      el+=`<text x="${m.x}" y="${m.y+2+i*16}" fill="#14282e" font-family="Bricolage Grotesque,sans-serif" font-size="13" font-weight="700" text-anchor="middle">${ln}</text>`;
+    });
+    el+=`</g>`;
+  });
+  // external sources feeding into Data Hub
+  const sources=["SCADA","ERP","LIMS","GEO","HSE"];
+  sources.forEach((s,i)=>{
+    const sx=180+i*185, sy=18;
+    el+=`<text x="${sx}" y="${sy}" fill="#8598a0" font-family="IBM Plex Mono" font-size="9" text-anchor="middle" letter-spacing=".04em">${s}</text>`;
+    el+=`<line x1="${sx}" y1="${sy+4}" x2="${550}" y2="${90-32}" stroke="#dde8e9" stroke-width="1" stroke-dasharray="3 3"/>`;
+    el+=`<circle r="2" fill="#12b184" opacity="0.7">
+      <animateMotion dur="${1.8+i*0.4}s" repeatCount="indefinite" path="M${sx},${sy+4} L${550},${58}"/>
+    </circle>`;
+  });
+  svg.innerHTML=el;
+  // click to scroll to module
+  svg.querySelectorAll(".topo-node").forEach(nd=>{
+    nd.addEventListener("click",()=>{
+      const id=nd.dataset.mod;
+      const anchors={1:"m-datahub",2:"m-tower",3:"m-copilot",4:"m-production",5:"m-processing",6:"console"};
+      const target=document.getElementById(anchors[id]);
+      if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+})();
+
+/* ============ MODULE 1: DATA HUB CONNECTORS ============ */
+(function(){
+  const el=document.getElementById("hubConnectors");if(!el)return;
+  const connectors=[
+    {icon:"\u2699",name:"EAM (GTI/COGEP)",rate:"1.2k",freq:"5s",active:true},
+    {icon:"\uD83D\uDCCA",name:"ERP / Financials",rate:"340",freq:"15m",active:true},
+    {icon:"\uD83D\uDD2C",name:"LIMS / Assay Lab",rate:"86",freq:"1h",active:true},
+    {icon:"\uD83D\uDCBE",name:"Production DBs",rate:"4.8k",freq:"1s",active:true},
+    {icon:"\u26A1",name:"SCADA / PLCs",rate:"12.4k",freq:"100ms",active:true},
+    {icon:"\uD83C\uDF10",name:"Geological Data",rate:"28",freq:"24h",active:true},
+    {icon:"\uD83D\uDC65",name:"Workforce / HSE",rate:"156",freq:"30m",active:true},
+    {icon:"\u2601",name:"Weather / External",rate:"42",freq:"10m",active:true},
+    {icon:"\uD83D\uDCC4",name:"Excel / SharePoint",rate:"18",freq:"6h",active:false},
+  ];
+  el.innerHTML=connectors.map((c,i)=>`
+    <div class="hub-conn ${c.active?"hc-active":"hc-idle"}">
+      <div class="hc-head">
+        <span class="hc-icon">${c.icon}</span>
+        <span class="hc-name">${c.name}</span>
+        <span class="hc-status ${c.active?"on":"off"}"></span>
+      </div>
+      <div class="hc-metrics">
+        <span class="hc-metric"><b>${c.rate}</b> rows/s</span>
+        <span class="hc-metric">every <b>${c.freq}</b></span>
+      </div>
+      ${c.active?`<div class="hc-stream" style="animation-delay:${i*0.2}s">\u2588\u2588\u2591\u2588\u2591\u2588\u2588\u2588\u2591\u2588 streaming</div>`:""}
+    </div>
+  `).join("");
+})();
+
+/* ============ MODULE 2: KPI DASHBOARD ============ */
+(function(){
+  const el=document.getElementById("kpiDash");if(!el)return;
+  const sparkSvg=(vals,color)=>{
+    const w=60,h=18,n=vals.length;
+    const mn=Math.min(...vals),mx=Math.max(...vals),r=mx-mn||1;
+    const pts=vals.map((v,i)=>`${(i/(n-1)*w).toFixed(1)},${(h-((v-mn)/r)*h).toFixed(1)}`).join(" ");
+    return `<svg class="kw-spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  };
+  const kpis=[
+    {label:"Daily Output",value:"4,280",unit:"tonnes",delta:"+3.2%",up:true,
+      spark:[3800,4100,3950,4200,4050,4280]},
+    {label:"Plan Variance",value:"-1.8",unit:"% below target",delta:"-1.8%",up:false,
+      spark:[2.1,1.5,0.8,-0.4,-1.2,-1.8]},
+    {label:"Equipment OEE",value:"87.3",unit:"%",delta:"+1.1%",up:true,
+      spark:[84,85.5,86.2,85.8,87,87.3]},
+    {label:"Mill Throughput",value:"186",unit:"t/h",delta:"+2.4%",up:true,
+      spark:[178,180,183,181,185,186]},
+    {label:"Ni Recovery",value:"91.2",unit:"%",delta:"-0.3%",up:false,
+      spark:[91.8,91.5,91.4,91.6,91.3,91.2]},
+    {label:"ROM Stockpile",value:"18.4k",unit:"tonnes",delta:"+640t",up:true,bar:74},
+    {label:"Cash Cost",value:"$8.42",unit:"/lb Ni",delta:"-$0.18",up:true,
+      spark:[8.9,8.75,8.6,8.55,8.5,8.42]},
+    {label:"HSE Incidents",value:"0",unit:"today",delta:"14 days clear",up:true},
+    {label:"Supply Risk",value:"2",unit:"items flagged",delta:"medium",up:false},
+    {label:"Active Alerts",value:"3",unit:"open tickets",delta:"1 critical",up:false},
+  ];
+  el.innerHTML=kpis.map(k=>{
+    let extra="";
+    if(k.spark)extra=sparkSvg(k.spark,k.up?"#12b184":"#ef6a5a");
+    if(k.bar)extra=`<div class="kw-bar-wrap"><div class="kw-bar" style="width:${k.bar}%;background:linear-gradient(90deg,var(--green),var(--teal))"></div></div>`;
+    return `<div class="kpi-widget">
+      <div class="kw-label">${k.label}</div>
+      <div class="kw-value">${k.value}</div>
+      <div class="kw-unit">${k.unit}</div>
+      ${extra}
+      <div class="kw-delta ${k.up?"up":"down"}">${k.delta}</div>
+    </div>`;
+  }).join("");
+})();
+
+/* ============ MODULE 3: AI COPILOT ============ */
+(function(){
+  const el=document.getElementById("copilotQueries");if(!el)return;
+  const queries=[
+    {intent:"Root Cause Analysis",q:"Why did we miss our production target yesterday?",
+      answer:"Crusher #2 was offline for 3.4 hours (bearing failure). Combined with a 45-min shift handover delay, total lost tonnage was ~640t — accounting for 87% of the shortfall.",
+      sources:["SCADA Downtime","Shift Roster","Production DB"]},
+    {intent:"Downtime Impact",q:"Which equipment caused the most downtime this month?",
+      answer:"Haul Truck HT-12 leads with 18.6 hours (hydraulic issues), followed by Conveyor CV-03 at 12.1 hours (belt tracking). Combined impact: ~2,400t lost production.",
+      sources:["GTI/COGEP","Maintenance Logs"]},
+    {intent:"Supply Chain Risk",q:"Which spare parts are at high risk of stockout in the next 90 days?",
+      answer:"2 items flagged: Crusher liner segments (28 days remaining at current consumption) and SAG mill shell bolts (41 days). Recommended PO quantities attached.",
+      sources:["Inventory DB","ERP Procurement","Consumption Analytics"]},
+    {intent:"Process Analysis",q:"What variables correlate with the drop in nickel recovery rate?",
+      answer:"Strongest negative correlator: flotation pH dropped 0.4 units over 72 hours (r = -0.82). Secondary: feed P80 increased 12% suggesting coarser grind. Recommend pH set-point correction.",
+      sources:["SCADA Sensors","LIMS Assay","Process Model"]},
+    {intent:"Runway Forecast",q:"How many days can current inventory sustain production?",
+      answer:"At current mill throughput of 186 t/h: ROM stockpile sustains 4.1 days, crushed ore 1.8 days. Crushing must maintain >92% availability to avoid mill feed interruption.",
+      sources:["Stockpile Tracker","Mill Feed Rate"]},
+    {intent:"Automated Report",q:"Generate a weekly executive report for the Board.",
+      answer:"Report generated: 12 pages covering production (98.2% of target), safety (0 LTIs), cost ($8.42/lb vs $8.60 budget), and 3 action items. PDF ready for download.",
+      sources:["Control Tower","Production Intel","Processing Intel"]},
+  ];
+  el.innerHTML=queries.map((q,i)=>`
+    <div class="cq-item" data-idx="${i}">
+      <div class="cq-intent">${q.intent}</div>
+      <div class="cq-question">"${q.q}"</div>
+      <div class="cq-response">
+        <div class="cq-response-inner">
+          ${q.answer}
+          <div class="cq-sources">${q.sources.map(s=>`<span>${s}</span>`).join("")}</div>
+        </div>
+      </div>
+    </div>
+  `).join("");
+  el.querySelectorAll(".cq-item").forEach(item=>{
+    item.addEventListener("click",()=>{
+      const wasActive=item.classList.contains("cq-active");
+      el.querySelectorAll(".cq-item").forEach(it=>it.classList.remove("cq-active"));
+      if(!wasActive)item.classList.add("cq-active");
+    });
+  });
+})();
+
+/* ============ MODULE 4: PRODUCTION CHART ============ */
+(function(){
+  const svg=document.getElementById("prodChart");
+  const metEl=document.getElementById("prodMetrics");
+  if(!svg||!metEl)return;
+  const days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  const plan= [4400,4400,4400,4200,4200,3800,3800];
+  const actual=[4180,4350,4280,3950,4100,3620,0]; // Sun not yet
+  const maxV=4600, h=140, w=440, pad=40;
+  let el=`<rect x="0" y="0" width="480" height="180" fill="white"/>`;
+  // grid
+  [0,2000,4000].forEach(v=>{
+    const y=10+h-(v/maxV)*h;
+    el+=`<line x1="${pad}" y1="${y}" x2="${w}" y2="${y}" stroke="#eef4f4" stroke-width="1"/>`;
+    el+=`<text x="${pad-4}" y="${y+3}" fill="#8598a0" font-family="IBM Plex Mono" font-size="8" text-anchor="end">${(v/1000).toFixed(0)}k</text>`;
+  });
+  const bw=36, gap=((w-pad)/7-bw);
+  days.forEach((d,i)=>{
+    const x=pad+i*((w-pad)/7)+gap/2;
+    const ph=(plan[i]/maxV)*h, ah=(actual[i]/maxV)*h;
+    // plan bar
+    el+=`<rect x="${x}" y="${10+h-ph}" width="${bw/2-1}" height="${ph}" rx="3" fill="#dde8e9"/>`;
+    // actual bar
+    if(actual[i]>0){
+      const color=actual[i]>=plan[i]?"#12b184":"#ef6a5a";
+      el+=`<rect x="${x+bw/2+1}" y="${10+h-ah}" width="${bw/2-1}" height="${ah}" rx="3" fill="${color}" opacity="0.85"/>`;
+    }
+    el+=`<text x="${x+bw/2}" y="${h+28}" fill="#8598a0" font-family="IBM Plex Mono" font-size="9" text-anchor="middle">${d}</text>`;
+  });
+  // legend
+  el+=`<rect x="${pad}" y="${h+38}" width="10" height="10" rx="2" fill="#dde8e9"/><text x="${pad+14}" y="${h+47}" fill="#8598a0" font-family="IBM Plex Mono" font-size="9">Plan</text>`;
+  el+=`<rect x="${pad+60}" y="${h+38}" width="10" height="10" rx="2" fill="#12b184" opacity="0.85"/><text x="${pad+74}" y="${h+47}" fill="#8598a0" font-family="IBM Plex Mono" font-size="9">Actual</text>`;
+  svg.innerHTML=el;
+  // metrics
+  const metrics=[
+    {label:"Ore Mined",value:"25,480",sub:"tonnes (MTD)"},
+    {label:"Grade Variance",value:"+0.12%",sub:"Ni vs. block model"},
+    {label:"Dilution Rate",value:"4.8%",sub:"vs. 5.2% target"},
+    {label:"Avg Cycle Time",value:"22.4",sub:"min (haul)"},
+    {label:"Shift #1 Rank",value:"#1",sub:"of 3 crews"},
+    {label:"7-Day Forecast",value:"29.8k",sub:"tonnes predicted"},
+  ];
+  metEl.innerHTML=metrics.map(m=>`
+    <div class="prod-metric">
+      <div class="pm-label">${m.label}</div>
+      <div class="pm-value">${m.value}</div>
+      <div class="pm-sub">${m.sub}</div>
+    </div>
+  `).join("");
+})();
+
+/* ============ MODULE 5: PROCESSING GAUGES ============ */
+(function(){
+  const el=document.getElementById("procFlow");if(!el)return;
+  function gaugeArc(pct,color){
+    const r=30,cx=40,cy=40;
+    const startA=Math.PI*0.8, endA=Math.PI*2.2;
+    const range=endA-startA;
+    const a1=startA, a2=startA+range*pct;
+    const x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1);
+    const x2=cx+r*Math.cos(a2),y2=cy+r*Math.sin(a2);
+    const bg1=cx+r*Math.cos(endA),bg2=cy+r*Math.sin(endA);
+    const large=pct>0.5?1:0;
+    return `<svg class="gauge" viewBox="0 0 80 52">
+      <path d="M${x1},${y1} A${r},${r} 0 1,1 ${bg1},${bg2}" fill="none" stroke="#eef4f4" stroke-width="5" stroke-linecap="round"/>
+      <path d="M${x1},${y1} A${r},${r} 0 ${large},1 ${x2},${y2}" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round"/>
+    </svg>`;
+  }
+  const stages=[
+    {label:"Crushing",value:"186",unit:"t/h",pct:0.82,color:"#c4842b",status:"optimal",arrow:true},
+    {label:"Grinding",value:"14.2",unit:"kWh/t",pct:0.71,color:"#d9569f",status:"optimal",arrow:true},
+    {label:"Flotation",value:"91.2",unit:"% recovery",pct:0.91,color:"#7b5cf0",status:"optimal",arrow:true},
+    {label:"Concentrate",value:"22.4",unit:"% Ni grade",pct:0.88,color:"#12b184",status:"optimal",arrow:false},
+  ];
+  el.innerHTML=stages.map((s,i)=>`
+    <div class="proc-stage">
+      <div class="ps-label">${s.label}</div>
+      ${gaugeArc(s.pct,s.color)}
+      <div class="ps-value">${s.value}</div>
+      <div class="ps-unit">${s.unit}</div>
+      <div class="ps-status ${s.status}">${s.status}</div>
+      ${s.arrow?`<span class="proc-arrow">\u2192</span>`:""}
+    </div>
+  `).join("");
+})();
+
+/* ============ KPI live update simulation ============ */
+(function(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const widgets=document.querySelectorAll(".kpi-widget .kw-value");
+  if(!widgets.length)return;
+  setInterval(()=>{
+    // subtly jitter the mill throughput value
+    const thrIdx=3; // Mill Throughput
+    if(widgets[thrIdx]){
+      const base=186, jitter=Math.round((Math.random()-0.5)*4);
+      widgets[thrIdx].textContent=String(base+jitter);
+    }
+  },3000);
+})();
 </script>
 </body>
 </html>
